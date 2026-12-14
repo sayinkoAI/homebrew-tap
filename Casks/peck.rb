@@ -1,6 +1,6 @@
 cask "peck" do
-  version "0.1.2"
-  sha256 "27f1200c0aa8042dbe29a90a7ef6fd25eaded33372c72251aa542d269bc53e6d"
+  version "0.1.3"
+  sha256 "444d69eefbec497ad30a406fd71373891ceca9359916cd0dd5a83aba19cc5e23"
 
   url "https://github.com/sayinkoAI/homebrew-tap/releases/download/v#{version}/peck-#{version}-source.tar.gz"
   name "Peck"
