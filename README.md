@@ -1,6 +1,6 @@
 # Peck for macOS
 
-Mark part of a window, then paste the selected text and file paths into a chat or editor. Peck keeps captures on your Mac. The optional agent skill lets a local agent read a short `peck:` reference instead.
+Mark part of a window, then paste an image or verified text into a chat or editor. Peck keeps captures on your Mac. An optional skill lets a local agent read a short `peck:` reference.
 
 ## Install
 
@@ -22,8 +22,12 @@ During a build you started, macOS may ask whether `codesign` can use the **Peck 
 ## First capture
 
 1. Open **Applications → Peck** and follow the setup window to grant Screen Recording. For selected text, also enable **Accessibility** in Peck's Settings. macOS may call it **Device Control and Data Access**. Reopen Peck if prompted.
-2. Press **⌘⇧E**, drag over something and paste with **⌘V**. Press Escape to cancel.
-3. For short references, choose **Show Peck → Settings → Agent skill → Install via npx skills**. This optional step requires Node.js 22.20 or later and npx. Restart your agent after installation.
+2. Press **⌘⇧E**, drag over something and paste with **⌘V**. Hold Option as you start dragging for a lasso. Press Escape to cancel.
+3. New installs use **Automatic**. An upgrade keeps your saved choice. To change it, choose **Show Peck → Settings → Clipboard format**.
+
+**Automatic** copies a clean crop for a box, plain text when Accessibility and on-device recognition agree, and an outlined image for a lasso or click. Multiple marks paste as one numbered image. Use **Show Peck → Automatic preview** to review the result or copy another available format once.
+
+For short references, choose **Show Peck → Settings → Agent skill → Install via npx skills**. This optional step requires Node.js 22.20 or later and npx. Restart your agent, then choose **Clipboard format → Reference**. You can also choose **Text + paths** to paste selected text with local file paths.
 
 Captures can contain sensitive text and images. Review them before sharing. The saved bundles are under `~/Library/Application Support/Peck/Bundles`.
 
