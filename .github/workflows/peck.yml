@@ -1,0 +1,39 @@
+name: Publish Peck
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'sayinkoAI/homebrew-tap' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tests/peck_release.py
+
+  publish:
+    needs: check
+    if: github.ref_type == 'tag' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: peck-publish
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Verify the source, publish the release, then update the cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/peck_release.py publish
